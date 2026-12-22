@@ -1,0 +1,12 @@
+# Blueprint Render : démo VETSCOPE AI sur l'offre gratuite.
+services:
+  - type: web
+    name: vetscope-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: VETSCOPE_SECRET_KEY
+        generateValue: true

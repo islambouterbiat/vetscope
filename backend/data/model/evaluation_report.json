@@ -1,0 +1,187 @@
+{
+  "created_at": "2026-12-22T00:19:31.381526+00:00",
+  "model_version": "hc-v3+cal-20261222-0019",
+  "embedder": "hc-v3",
+  "method": "Recherche par similarité (k plus proches voisins, agrégation par organisme) + confiance calibrée par régression logistique sur le jeu de validation + abstention.",
+  "dataset": {
+    "description": "Jeu SYNTHÉTIQUE de démonstration : 8 organismes, 4 types d'inconnus, groupes de provenance séparés (bibliothèque / validation / test).",
+    "library_images": 360,
+    "library_classes": 10,
+    "val_images": 26,
+    "val_records": 396,
+    "test_records": 396,
+    "excluded_leaking_images": 0
+  },
+  "thresholds": {
+    "tau_ood": 0.5252,
+    "t_accept": 0.6736,
+    "t_high": 0.7196,
+    "target_precision": 0.95,
+    "quality": {
+      "blur_bad": 5.83,
+      "blur_warn": 21.16,
+      "dark": 35.0,
+      "bright": 235.0,
+      "saturated_frac": 0.35,
+      "contrast_low": 10.0,
+      "min_side": 256
+    }
+  },
+  "closed_set": {
+    "top1_accuracy": 0.908,
+    "top3_accuracy": 1.0,
+    "n": 120,
+    "per_class": {
+      "Artefacts : bulles d'air": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 12
+      },
+      "Babesia spp.": {
+        "precision": 0.889,
+        "recall": 0.667,
+        "f1": 0.762,
+        "support": 12
+      },
+      "Demodex canis": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 12
+      },
+      "Eimeria spp.": {
+        "precision": 0.857,
+        "recall": 1.0,
+        "f1": 0.923,
+        "support": 12
+      },
+      "Frottis sanguin sans parasite visible": {
+        "precision": 0.733,
+        "recall": 0.917,
+        "f1": 0.815,
+        "support": 12
+      },
+      "Malassezia pachydermatis": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 12
+      },
+      "Microsporum canis": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 12
+      },
+      "Strongylida (œufs de type strongle)": {
+        "precision": 1.0,
+        "recall": 0.583,
+        "f1": 0.737,
+        "support": 12
+      },
+      "Toxocara spp. (T. canis, T. cati)": {
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.857,
+        "support": 12
+      },
+      "Trichuris spp.": {
+        "precision": 1.0,
+        "recall": 0.917,
+        "f1": 0.957,
+        "support": 12
+      }
+    },
+    "confusion_matrix": {
+      "Artefacts : bulles d'air": {
+        "Artefacts : bulles d'air": 12
+      },
+      "Babesia spp.": {
+        "Babesia spp.": 8,
+        "Frottis sanguin sans parasite visible": 4
+      },
+      "Demodex canis": {
+        "Demodex canis": 12
+      },
+      "Eimeria spp.": {
+        "Eimeria spp.": 12
+      },
+      "Frottis sanguin sans parasite visible": {
+        "Frottis sanguin sans parasite visible": 11,
+        "Babesia spp.": 1
+      },
+      "Malassezia pachydermatis": {
+        "Malassezia pachydermatis": 12
+      },
+      "Microsporum canis": {
+        "Microsporum canis": 12
+      },
+      "Strongylida (œufs de type strongle)": {
+        "Toxocara spp. (T. canis, T. cati)": 3,
+        "Eimeria spp.": 2,
+        "Strongylida (œufs de type strongle)": 7
+      },
+      "Toxocara spp. (T. canis, T. cati)": {
+        "Toxocara spp. (T. canis, T. cati)": 12
+      },
+      "Trichuris spp.": {
+        "Toxocara spp. (T. canis, T. cati)": 1,
+        "Trichuris spp.": 11
+      }
+    }
+  },
+  "selective_known_clean": {
+    "n": 120,
+    "coverage": 0.608,
+    "accuracy_when_proposed": 1.0,
+    "wrong_proposals": 0,
+    "decisions": {
+      "uncertain": 44,
+      "out_of_domain": 3,
+      "match": 73
+    }
+  },
+  "unknown": {
+    "n": 36,
+    "abstention_rate": 1.0,
+    "by_type": {
+      "pollen": {
+        "out_of_domain": 12,
+        "poor_quality": 4,
+        "uncertain": 2
+      },
+      "debris": {
+        "out_of_domain": 6,
+        "poor_quality": 8,
+        "uncertain": 4
+      }
+    }
+  },
+  "degraded": {
+    "flou_fort": {
+      "n": 120,
+      "coverage": 0.0,
+      "accuracy_when_proposed": null,
+      "wrong_proposals": 0,
+      "decisions": {
+        "poor_quality": 120
+      }
+    },
+    "sous_exposition": {
+      "n": 120,
+      "coverage": 0.0,
+      "accuracy_when_proposed": null,
+      "wrong_proposals": 0,
+      "decisions": {
+        "poor_quality": 120
+      }
+    }
+  },
+  "limits": [
+    "ATTENTION : 360 images de la bibliothèque sont SYNTHÉTIQUES. Ces résultats démontrent la méthode, PAS une performance clinique.",
+    "Les métriques ne valent que pour la distribution du jeu évalué ; elles ne garantissent pas les performances sur d'autres microscopes, préparations ou organismes.",
+    "La confiance est calibrée image par image ; pour une analyse à plusieurs images, elle reste indicative.",
+    "Les organismes absents de la bibliothèque ne peuvent jamais être proposés : le système doit alors s'abstenir (taux d'abstention sur inconnus ci-dessus)."
+  ]
+}

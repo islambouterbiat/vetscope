@@ -1,0 +1,39 @@
+{
+  "embedder_version": "hc-v3",
+  "coef": [
+    1.6943999865978472,
+    4.405777243202061,
+    1.2232982588949808
+  ],
+  "intercept": -2.369060883197458,
+  "tau_ood": 0.5252479746068961,
+  "t_accept": 0.6736,
+  "t_high": 0.7196,
+  "target_precision": 0.95,
+  "quality_thresholds": {
+    "blur_bad": 5.83,
+    "blur_warn": 21.16,
+    "dark": 35.0,
+    "bright": 235.0,
+    "saturated_frac": 0.35,
+    "contrast_low": 10.0,
+    "min_side": 256
+  },
+  "model_version": "hc-v3+cal-20261222-0019",
+  "created_at": "2026-12-22T00:19:31.381526+00:00",
+  "dataset": {
+    "description": "Jeu SYNTHÉTIQUE de démonstration : 8 organismes, 4 types d'inconnus, groupes de provenance séparés (bibliothèque / validation / test).",
+    "library_images": 360,
+    "library_classes": 10,
+    "val_images": 26,
+    "val_records": 396,
+    "test_records": 396,
+    "excluded_leaking_images": 0
+  },
+  "validation_summary": {
+    "top1_accuracy_test": 0.908,
+    "coverage_test": 0.608,
+    "accuracy_when_proposed_test": 1.0,
+    "unknown_abstention_test": 1.0
+  }
+}
